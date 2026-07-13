@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiry — Jaynin Crop Sciences Pvt. Ltd.</title>
+  <meta name="description" content="Send us your enquiry about Jaynin Crop Sciences' biostimulant products. We'll get back to you promptly.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <div class="logo-text">
+          <span class="brand">Jaynin <span>Crop</span> Sciences</span>
+          <span class="tagline">The science of growth</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="research.html">Research</a>
+        <a href="products.html">Products</a>
+        <a href="enquiry.html" class="nav-cta">Enquiry</a>
+      </nav>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Send Us an Enquiry</h1>
+    <p>We'd love to hear from you — our team will respond within 24 hours</p>
+  </section>
+
+  <!-- ENQUIRY FORM -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-wrapper fade-up">
+        <form id="enquiryForm" onsubmit="return handleEnquirySubmit(event);" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Enter first name" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Enter last name" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company / Farm Name</label>
+            <input type="text" id="company" name="company" class="form-control" placeholder="Optional">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="state">State / Region <span class="required">*</span></label>
+              <input type="text" id="state" name="state" class="form-control" placeholder="e.g. Maharashtra" required>
+            </div>
+            <div class="form-group">
+              <label for="product">Product of Interest</label>
+              <select id="product" name="product" class="form-control">
+                <option value="">Select a product</option>
+                <option value="Malvinol">Malvinol</option>
+                <option value="Malvinol S-501">Malvinol Sugarcane 501</option>
+                <option value="Lycosin">Lycosin</option>
+                <option value="Surfaan">Surfaan</option>
+                <option value="Prolific">Prolific</option>
+                <option value="Quorum">Quorum</option>
+                <option value="Florigen">Florigen</option>
+                <option value="Big-Berry-Boy">Big-Berry-Boy</option>
+                <option value="Mitogen Super">Mitogen Super</option>
+                <option value="E-Med">E-Med</option>
+                <option value="Blow-Up">Blow-Up</option>
+                <option value="Phyto-Vac-5">Phyto-Vac-5</option>
+                <option value="Oxinol">Oxinol</option>
+                <option value="Silicilin">Silicilin</option>
+                <option value="Bud Shooter">Bud Shooter</option>
+                <option value="Rhizon-SG">Rhizon-SG</option>
+                <option value="All Ceph">All Ceph</option>
+                <option value="Multiple/Other">Multiple / Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="crop">Crop(s) You Grow</label>
+            <input type="text" id="crop" name="crop" class="form-control" placeholder="e.g. Grapes, Sugarcane, Cotton">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message <span class="required">*</span></label>
+            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your requirements, area under cultivation, or any specific questions..." required></textarea>
+          </div>
+
+          <!-- CAPTCHA -->
+          <div class="captcha-box">
+            <div class="captcha-question">
+              <div class="captcha-label">Solve to verify you're human:</div>
+              <div class="captcha-math" id="captchaMath">Loading...</div>
+              <input type="text" id="captchaInput" class="captcha-input" placeholder="Answer" autocomplete="off">
+            </div>
+            <button type="button" class="captcha-refresh" onclick="generateCaptcha()" title="New question">&#8635;</button>
+          </div>
+
+          <button type="submit" class="btn-submit">Submit Enquiry &#8594;</button>
+        </form>
+      </div>
+
+      <!-- Contact Info Cards -->
+      <div class="grid-2" style="margin-top: 48px;">
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 16px; background: #e8f5e9;">&#128222;</div>
+          <h3>Call Us</h3>
+          <p>8806666600<br>88068888800</p>
+        </div>
+        <div class="card fade-up" style="text-align: center;">
+          <div class="card-icon" style="margin: 0 auto 16px; background: #fff3e0;">&#9993;</div>
+          <h3>Email Us</h3>
+          <p>info@jaynin.in</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THANK YOU MODAL -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal-box">
+      <div class="modal-icon">&#10004;</div>
+      <h2>Thank You!</h2>
+      <p>Your enquiry has been submitted successfully. Our team will review your message and get back to you within 24 hours.</p>
+      <button class="modal-close" onclick="closeThankYou()">Close</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name">Jaynin <span>Crop</span> Sciences</div>
+          <div class="brand-tagline">The science of growth</div>
+          <p>Innovating plant biostimulants and growth regulators to enhance crop productivity sustainably for over three decades.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="enquiry.html">Enquiry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Offices</h4>
+          <div class="footer-contact-item">
+            <span class="icon">&#128205;</span>
+            <span>301/HR1, Royal Retreat, Ruikar Colony, Dist. Kolhapur 416 005</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">&#128205;</span>
+            <span>Near Khandoba Mandir, Tejewadi, Tal. Junnar, Dist. Pune 410 511</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon">&#128222;</span>
+            <span>8806666600, 88068888800</span>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">&#9993;</span>
+            <span>info@jaynin.in</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Jaynin Crop Sciences Pvt. Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">&#8593;</button>
+  <script src="js/main.js"></script>
+  <script>
+    // Initialize captcha on page load
+    document.addEventListener('DOMContentLoaded', generateCaptcha);
+  </script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Tracking Code Manager | Jaynin Crop Sciences</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-header {
+      background: #0d1f12;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .admin-header .logo-text .brand { color: #fff; }
+    .admin-header .logo-text .tagline { color: rgba(255,255,255,0.5); }
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(200,169,81,0.15);
+      border: 1px solid rgba(200,169,81,0.3);
+      border-radius: 20px;
+      color: var(--gold-accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .admin-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .admin-nav a {
+      padding: 6px 14px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .admin-nav a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .admin-title-bar {
+      padding: 36px 0 12px;
+    }
+    .admin-title-bar h1 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--text-dark);
+    }
+    .admin-title-bar p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+    .pages-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pages-preview span {
+      padding: 4px 10px;
+      background: var(--green-pale);
+      color: var(--green-deep);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1a1a;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      z-index: 10000;
+      transition: transform 0.3s ease;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body style="background: var(--off-white);">
+
+  <!-- ADMIN HEADER -->
+  <div class="admin-header">
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <span class="brand">Jaynin <span style="color: var(--green-light);">Crop</span> Sciences</span>
+        <span class="tagline">The science of growth</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <span class="admin-badge">&#128274; Admin Panel</span>
+      <nav class="admin-nav">
+        <a href="index.html">&#8592; View Site</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="admin-container">
+    <div class="admin-title-bar">
+      <h1>Tracking Code Manager</h1>
+      <p>Add GTM, Google Analytics, Facebook Pixel, or any other tracking codes. These will be injected into the <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> tags of every page on your website.</p>
+      <div class="pages-preview">
+        <span>index.html</span>
+        <span>about.html</span>
+        <span>research.html</span>
+        <span>products.html</span>
+        <span>enquiry.html</span>
+      </div>
+    </div>
+
+    <!-- GTM HEAD -->
+    <div class="admin-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <h3>&#128200; Google Tag Manager — Head Code</h3>
+        <span class="admin-status" id="statusGtmHead">—</span>
+      </div>
+      <p>Paste the GTM snippet that goes inside <code>&lt;head&gt;</code>. This typically starts with <code>&lt;script&gt;(function(w,d,s,l,i)...</code></p>
+      <textarea class="code-editor" id="gtmHead" placeholder="<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+<!-- End Google Tag Manager -->"></textarea>
+    </div>
+
+    <!-- GTM BODY -->
+    <div class="admin-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <h3>&#128200; Google Tag Manager — Body Code</h3>
+        <span class="admin-status" id="statusGtmBody">—</span>
+      </div>
+      <p>Paste the GTM noscript snippet that goes immediately after the opening <code>&lt;body&gt;</code> tag.</p>
+      <textarea class="code-editor" id="gtmBody" placeholder="<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src='https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX'
+height='0' width='0' style='display:none;visibility:hidden'></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->"></textarea>
+    </div>
+
+    <!-- ADDITIONAL HEAD -->
+    <div class="admin-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <h3>&#127919; Additional Head Tracking Codes</h3>
+        <span class="admin-status" id="statusAddHead">—</span>
+      </div>
+      <p>Add any other tracking scripts for the <code>&lt;head&gt;</code> — Google Analytics 4, Facebook Pixel, LinkedIn Insight, Microsoft Clarity, Hotjar, etc.</p>
+      <textarea class="code-editor" id="additionalHead" placeholder="<!-- Example: Google Analytics 4 -->
+<script async src='https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX'></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Example: Facebook Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  ...
+</script>"></textarea>
+    </div>
+
+    <!-- ADDITIONAL BODY -->
+    <div class="admin-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <h3>&#128204; Additional Body Tracking Codes</h3>
+        <span class="admin-status" id="statusAddBody">—</span>
+      </div>
+      <p>Add any tracking codes that need to be placed in the <code>&lt;body&gt;</code> — noscript fallbacks, chat widgets, custom pixels, etc.</p>
+      <textarea class="code-editor" id="additionalBody" placeholder="<!-- Example: Chat widget, noscript pixels, etc. -->"></textarea>
+    </div>
+
+    <!-- ACTIONS -->
+    <div style="display: flex; gap: 12px; margin-bottom: 40px;">
+      <button class="btn btn-primary" onclick="saveTracking()" style="flex: 1;">&#128190; Save All Tracking Codes</button>
+      <button class="btn btn-outline" onclick="clearTracking()" style="flex: 0; border-color: #e53935; color: #e53935; padding: 14px 24px;">&#128465; Clear All</button>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="admin-card" style="border-left: 4px solid var(--green-primary); background: var(--green-mint);">
+      <h3>How It Works</h3>
+      <p style="margin-bottom: 8px;">When you save tracking codes here, they are stored in the browser's <code>localStorage</code> under the key <code>jaynin_tracking</code>. Every page on this website loads <code>js/main.js</code>, which reads these saved codes and dynamically injects them into the <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> of each page on load.</p>
+      <p><strong>Note:</strong> For a production environment, you would typically want a server-side solution that writes the tracking codes directly into the HTML templates. This client-side approach works well for preview/staging and when you don't have server access.</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Load saved codes on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const config = JSON.parse(localStorage.getItem('jaynin_tracking') || '{}');
+      if (config.gtmHead) document.getElementById('gtmHead').value = config.gtmHead;
+      if (config.gtmBody) document.getElementById('gtmBody').value = config.gtmBody;
+      if (config.additionalHead) document.getElementById('additionalHead').value = config.additionalHead;
+      if (config.additionalBody) document.getElementById('additionalBody').value = config.additionalBody;
+      updateStatuses();
+    });
+
+    function saveTracking() {
+      const config = {
+        gtmHead: document.getElementById('gtmHead').value.trim(),
+        gtmBody: document.getElementById('gtmBody').value.trim(),
+        additionalHead: document.getElementById('additionalHead').value.trim(),
+        additionalBody: document.getElementById('additionalBody').value.trim()
+      };
+      localStorage.setItem('jaynin_tracking', JSON.stringify(config));
+      updateStatuses();
+      showToast('Tracking codes saved! They will be active on all pages.');
+    }
+
+    function clearTracking() {
+      if (confirm('Are you sure you want to remove all tracking codes?')) {
+        localStorage.removeItem('jaynin_tracking');
+        document.getElementById('gtmHead').value = '';
+        document.getElementById('gtmBody').value = '';
+        document.getElementById('additionalHead').value = '';
+        document.getElementById('additionalBody').value = '';
+        updateStatuses();
+        showToast('All tracking codes have been removed.');
+      }
+    }
+
+    function updateStatuses() {
+      const config = JSON.parse(localStorage.getItem('jaynin_tracking') || '{}');
+      setStatus('statusGtmHead', config.gtmHead);
+      setStatus('statusGtmBody', config.gtmBody);
+      setStatus('statusAddHead', config.additionalHead);
+      setStatus('statusAddBody', config.additionalBody);
+    }
+
+    function setStatus(id, value) {
+      const el = document.getElementById(id);
+      if (value && value.trim()) {
+        el.className = 'admin-status status-active';
+        el.textContent = '● Active';
+      } else {
+        el.className = 'admin-status status-inactive';
+        el.textContent = '○ Not Set';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
