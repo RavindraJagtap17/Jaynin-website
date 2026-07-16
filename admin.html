@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin — Tracking Code Manager | Jaynin Crop Sciences</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="img/16x16_feivcon.jpg.jpeg">
+  <link rel="stylesheet" href="style.css">
   <style>
     .admin-header {
       background: #0d1f12;
@@ -16,8 +17,6 @@
       top: 0;
       z-index: 100;
     }
-    .admin-header .logo-text .brand { color: #fff; }
-    .admin-header .logo-text .tagline { color: rgba(255,255,255,0.5); }
     .admin-badge {
       display: inline-flex;
       align-items: center;
@@ -93,13 +92,9 @@
 
   <!-- ADMIN HEADER -->
   <div class="admin-header">
-    <div class="logo">
-      <div class="logo-icon"></div>
-      <div class="logo-text">
-        <span class="brand">Jaynin <span style="color: var(--green-light);">Crop</span> Sciences</span>
-        <span class="tagline">The science of growth</span>
-      </div>
-    </div>
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Jaynin Crop Sciences">
+    </a>
     <div style="display:flex; align-items:center; gap:16px;">
       <span class="admin-badge">&#128274; Admin Panel</span>
       <nav class="admin-nav">
@@ -195,7 +190,7 @@ height='0' width='0' style='display:none;visibility:hidden'></iframe></noscript>
     <!-- HOW IT WORKS -->
     <div class="admin-card" style="border-left: 4px solid var(--green-primary); background: var(--green-mint);">
       <h3>How It Works</h3>
-      <p style="margin-bottom: 8px;">When you save tracking codes here, they are stored in the browser's <code>localStorage</code> under the key <code>jaynin_tracking</code>. Every page on this website loads <code>js/main.js</code>, which reads these saved codes and dynamically injects them into the <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> of each page on load.</p>
+      <p style="margin-bottom: 8px;">When you save tracking codes here, they are stored in the browser's <code>localStorage</code> under the key <code>jaynin_tracking</code>. Every page on this website loads <code>main.js</code>, which reads these saved codes and dynamically injects them into the <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> of each page on load.</p>
       <p><strong>Note:</strong> For a production environment, you would typically want a server-side solution that writes the tracking codes directly into the HTML templates. This client-side approach works well for preview/staging and when you don't have server access.</p>
     </div>
   </div>

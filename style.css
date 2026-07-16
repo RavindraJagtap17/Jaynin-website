@@ -91,62 +91,12 @@ ul { list-style: none; }
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-.logo-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--green-primary);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.logo-icon::after {
-  content: '';
-  width: 20px;
-  height: 20px;
-  background: var(--white);
-  border-radius: 50%;
-  position: relative;
-}
-
-.logo-icon::before {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--green-primary);
-  border-radius: 50%;
-  top: 8px;
-  right: 8px;
-}
-
-.logo-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-
-.logo-text .brand {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  color: var(--text-dark);
-  letter-spacing: -0.02em;
-}
-
-.logo-text .brand span {
-  color: var(--green-primary);
-}
-
-.logo-text .tagline {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  font-style: italic;
-  letter-spacing: 0.04em;
+.logo img {
+  height: 70px;
+  width: auto;
+  display: block;
 }
 
 .nav-links {
@@ -410,7 +360,7 @@ ul { list-style: none; }
 
 /* ===== CARDS ===== */
 .card {
-  background: var(--white);
+  background:#2d8a4e;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   padding: 36px;
@@ -438,17 +388,80 @@ ul { list-style: none; }
 .card h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  color: var(--text-dark);
+  color: #FFF8E7;
   margin-bottom: 10px;
 }
 
 .card p {
-  color: var(--text-muted);
+  color: #F3F5F2;
   font-size: 0.95rem;
+}
+
+/* ===== SPLIT CARDS (image left, content right) ===== */
+.card--split {
+  display: flex;
+  align-items: stretch;
+  background: var(--white);
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--split .card-split-image {
+  flex: 0 0 38%;
+  position: relative;
+  min-height: 220px;
+  background: var(--green-mint);
+}
+
+.card--split .card-split-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.15);
+}
+
+.card--split .card-split-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 30px;
+  border-left: 4px solid var(--green-primary);
+}
+
+.card--split h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.card--split p {
+  color: var(--text-body);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .card--split {
+    flex-direction: column;
+  }
+  .card--split .card-split-image {
+    flex: 0 0 auto;
+    height: 180px;
+  }
+  .card--split .card-split-content {
+    border-left: none;
+    border-top: 4px solid var(--green-primary);
+  }
 }
 
 /* Grid layouts */
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+.split-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+@media (max-width: 700px) {
+  .split-grid { grid-template-columns: 1fr; }
+}
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
 .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 
@@ -474,7 +487,7 @@ ul { list-style: none; }
 }
 
 .product-badge {
-  width: 52px;
+  width: 32px;
   height: 52px;
   border-radius: var(--radius-md);
   display: flex;
@@ -533,6 +546,92 @@ ul { list-style: none; }
   color: var(--green-primary);
 }
 
+/* ===== PRODUCT LIST (products page — horizontal split cards) ===== */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.product-card--split {
+  display: flex;
+  align-items: stretch;
+}
+
+.product-card--split .product-card-image {
+  flex: 0 0 38%;
+  position: relative;
+  min-height: 280px;
+  background: var(--green-mint);
+}
+
+.product-card--split .product-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card--split .product-card-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card--split h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.product-card--split .subtitle {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--green-primary);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.product-card--split .product-card-content p {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  margin-bottom: 16px;
+}
+
+.product-card--split .product-tags {
+  margin-bottom: 4px;
+}
+
+.product-card--split .product-dose {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+@media (max-width: 760px) {
+  .product-card--split {
+    flex-direction: column;
+  }
+  .product-card--split .product-card-image {
+    flex: 0 0 auto;
+    height: 220px;
+    min-height: 220px;
+  }
+  .product-card--split .product-dose {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
 /* ===== ABOUT SECTION ===== */
 .about-grid {
   display: grid;
@@ -552,30 +651,34 @@ ul { list-style: none; }
 .about-photo-frame {
   width: 100%;
   max-width: 380px;
-  aspect-ratio: 3/4;
+  aspect-ratio: 380/506;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--green-pale), var(--gold-light));
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--green-mint);
   position: relative;
   overflow: hidden;
+}
+
+.about-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .about-photo-frame::after {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: 3px;
   border: 2px solid var(--green-primary);
   border-radius: calc(var(--radius-lg) - 4px);
   opacity: 0.3;
 }
 
 .about-photo-initials {
-  font-family: var(--font-display);
-  font-size: 4rem;
-  color: var(--green-primary);
-  opacity: 0.3;
+  
 }
 
 .about-info h2 {
