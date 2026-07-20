@@ -180,20 +180,9 @@ function handleEnquirySubmit(e) {
   // In production, you'd send this to a server
   console.log('Enquiry submitted:', entries);
 
-  // Show thank you modal
-  const modal = document.getElementById('thankYouModal');
-  if (modal) {
-    modal.classList.add('active');
-  }
-
-  // Reset form
-  form.reset();
-  generateCaptcha();
+  // Redirect to the dedicated Thank You page
+  const thankYouPath = window.location.pathname.includes('/products/') ? '../thank-you.html' : 'thank-you.html';
+  window.location.href = thankYouPath;
 
   return false;
-}
-
-function closeThankYou() {
-  const modal = document.getElementById('thankYouModal');
-  if (modal) modal.classList.remove('active');
 }
