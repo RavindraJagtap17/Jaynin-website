@@ -119,6 +119,9 @@
             <button type="button" class="captcha-refresh" onclick="generateCaptcha()" title="New question">&#8635;</button>
           </div>
 
+          <!-- Shown only if the server fails to send the email (see main.js / send-enquiry.php) -->
+          <div id="formError" class="form-error"></div>
+
           <button type="submit" class="btn-submit">Submit Enquiry &#8594;</button>
         </form>
       </div>

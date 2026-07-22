@@ -1,0 +1,14 @@
+# Prevent direct web access to error logs (which may contain
+# submitted-form details from failed sends). PHP itself can still
+# write to this folder; only HTTP requests to it are blocked.
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+
+# Apache 2.2 (older hosts)
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

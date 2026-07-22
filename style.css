@@ -1007,6 +1007,22 @@ select.form-control {
   cursor: not-allowed;
 }
 
+.form-error {
+  display: none;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: #fdecea;
+  border-left: 4px solid #e53935;
+  border-radius: var(--radius-sm);
+  color: #c62828;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.form-error.active {
+  display: block;
+}
+
 /* ===== THANK YOU MODAL ===== */
 .modal-overlay {
   display: none;

@@ -1,0 +1,6 @@
+# Contains real SMTP credentials — never commit this. Copy config.php
+# to a new machine/server manually and fill in real values there.
+config.php
+
+# Runtime error log — may contain submitted-form details from failed sends.
+logs/*.log
